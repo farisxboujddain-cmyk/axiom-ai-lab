@@ -59,7 +59,7 @@ export default function SimilarityLab() {
 
       <section className="relative z-10 mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
         <Link href="/" className="mb-8 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-white">
-          <ArrowLeft size={15} /> Back to Text Lab
+          <ArrowLeft size={15} /> Back to experiments
         </Link>
         <div className="mb-8">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-500/10 px-3 py-1.5 text-xs text-blue-200">
