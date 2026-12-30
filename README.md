@@ -1,6 +1,6 @@
 # AXIOM AI LAB
 
-An independent AXIOMTECH experiment for exploring practical AI models in the browser. The current MVP combines a polished workspace interface with an English sentiment-analysis model powered by Hugging Face Transformers.js.
+An independent AXIOMTECH workspace for exploring practical AI models directly in the browser.
 
 ## Stack
 
@@ -10,13 +10,11 @@ An independent AXIOMTECH experiment for exploring practical AI models in the bro
 - Hugging Face Transformers.js for browser inference
 - GitHub Actions for type, lint and production-build checks
 
-## Current features
+## Experiments
 
-- English sentiment analysis using `Xenova/distilbert-base-uncased-finetuned-sst-2-english`
-- In-browser inference; submitted text is processed by the browser runtime, not an AXIOMTECH application backend
-- Example inputs, reset action, loading/error feedback and confidence-score display
-- Responsive interface for desktop and mobile
-- No account, API key, payment provider or application backend required
+- **Text sentiment analysis** at `/sentiment`: classifies English text as positive or negative using `Xenova/distilbert-base-uncased-finetuned-sst-2-english`.
+- **Semantic similarity** at `/similarity`: compares the meaning of two English texts using `Xenova/all-MiniLM-L6-v2` embeddings.
+- **Experiment dashboard** at `/`: central entry point listing available labs.
 
 ## Run locally
 
@@ -39,10 +37,10 @@ The same checks run in GitHub Actions on pushes and pull requests to `main`.
 
 ## Model and privacy notes
 
-The model files are downloaded from Hugging Face when the model is first used. This requires an internet connection. After loading, inference runs in the browser session. Browser caching behavior depends on the runtime and browser.
+Model files are downloaded from Hugging Face when an experiment is first used. This requires an internet connection. Inference runs in the browser session; submitted text is not sent to an AXIOMTECH application backend by this prototype. Browser caching behavior depends on the runtime and browser.
 
-This demo is not a general-purpose private AI service: the model is an English sentiment classifier, and its scores are estimates rather than guarantees about human interpretation.
+These experiments are limited demonstrations. Sentiment scores and semantic-similarity values are model outputs, not guarantees or factual judgements. Model quality, supported language and runtime speed depend on the selected model and device.
 
 ## Project status
 
-This is an experimental MVP, not a production SaaS. It does not yet include authentication, billing, persistent user data, team workspaces, a model-management service, rate limiting or production monitoring. These should be designed and reviewed separately before implementation. No paid infrastructure is required by the current prototype.
+This is an experimental prototype, not a production SaaS. It does not include authentication, billing, persistent user data, team workspaces, a model-management service, rate limiting or production monitoring. The current prototype requires no paid infrastructure.
