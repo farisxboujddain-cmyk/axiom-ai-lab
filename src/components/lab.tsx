@@ -26,6 +26,7 @@ import {
   Zap,
 } from "lucide-react";
 import { analyzeSentiment, type Classification } from "@/lib/ai/sentiment";
+import { sentimentExperiment } from "@/lib/ai/experiments";
 
 type HistoryEntry = { id: number; text: string; result: Classification[] };
 
@@ -154,7 +155,7 @@ export default function Lab() {
           </h1>
           <p className="mt-6 max-w-xl text-base leading-8 text-slate-400 sm:text-lg">
             A focused space to explore practical AI models directly in your
-            browser. Start with text sentiment analysis, powered by an open
+            browser. Start with {sentimentExperiment.name.toLowerCase()}, powered by an open
             model running on your device.
           </p>
 
@@ -201,9 +202,9 @@ export default function Lab() {
                 <WandSparkles size={20} />
               </span>
               <div>
-                <h2 className="font-semibold text-white">Text Lab</h2>
+                <h2 className="font-semibold text-white">{sentimentExperiment.shortName}</h2>
                 <p className="mt-0.5 text-xs text-slate-500">
-                  Sentiment analysis · English
+                  {sentimentExperiment.name} · {sentimentExperiment.language}
                 </p>
               </div>
             </div>
