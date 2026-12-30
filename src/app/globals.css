@@ -1,5 +1,27 @@
+@layer theme, base, mui, components, utilities;
 @import "tailwindcss";
-:root { color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin: 0; background: #07111f; color: #e8f0ff; font-family: Arial, Helvetica, sans-serif; }
-::selection { background: #1769ff; color: white; }
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #07111f;
+  color: #e8f0ff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: #1769ff;
+  color: white;
+}
