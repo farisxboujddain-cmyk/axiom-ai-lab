@@ -21,6 +21,7 @@ import {
   RotateCcw,
   ShieldCheck,
   Sparkles,
+  Trash2,
   WandSparkles,
   Zap,
 } from "lucide-react";
@@ -241,6 +242,7 @@ export default function Lab() {
               minRows={5}
               maxRows={9}
               value={input}
+              disabled={busy}
               onChange={(event) => updateInput(event.target.value.slice(0, 5000))}
               placeholder="Write or paste an English text to analyze…"
               variant="outlined"
@@ -269,6 +271,7 @@ export default function Lab() {
                 size="small"
                 color="inherit"
                 onClick={reset}
+                disabled={busy}
                 startIcon={<RotateCcw size={14} />}
                 sx={{ color: "#94a3b8", fontSize: "11px" }}
               >
@@ -374,8 +377,19 @@ export default function Lab() {
             {history.length > 0 && (
               <div className="mt-5 border-t border-white/[0.07] pt-4">
                 <div className="mb-2 flex items-center justify-between">
-                  <h3 className="text-xs font-semibold text-slate-300">Recent analyses</h3>
-                  <span className="text-[10px] text-slate-500">This session · Latest 5</span>
+                  <div>
+                    <h3 className="text-xs font-semibold text-slate-300">Recent analyses</h3>
+                    <span className="text-[10px] text-slate-500">This session · Latest 5</span>
+                  </div>
+                  <Button
+                    size="small"
+                    color="inherit"
+                    onClick={() => setHistory([])}
+                    startIcon={<Trash2 size={13} />}
+                    sx={{ color: "#94a3b8", fontSize: "11px" }}
+                  >
+                    Clear history
+                  </Button>
                 </div>
                 <div className="space-y-2">
                   {history.map((entry) => (
