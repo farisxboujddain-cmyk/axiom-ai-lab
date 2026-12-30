@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Typecheck, lint and build
+    name: Typecheck, lint, routes and build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -36,6 +36,9 @@ jobs:
 
       - name: ESLint
         run: npm run lint
+
+      - name: Internal route integrity
+        run: npm run check:routes
 
       - name: Production build
         run: npm run build
