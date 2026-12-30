@@ -8,6 +8,9 @@ export const sentimentExperiment = {
   runtime: "browser",
   modelId: "Xenova/distilbert-base-uncased-finetuned-sst-2-english",
   status: "available",
+  href: "/sentiment",
+  number: "01",
+  category: "TEXT CLASSIFICATION",
 } as const;
 
 export const similarityExperiment = {
@@ -20,6 +23,9 @@ export const similarityExperiment = {
   runtime: "browser",
   modelId: "Xenova/all-MiniLM-L6-v2",
   status: "available",
+  href: "/similarity",
+  number: "02",
+  category: "TEXT EMBEDDINGS",
 } as const;
 
 /**
