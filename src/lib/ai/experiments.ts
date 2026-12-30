@@ -10,8 +10,20 @@ export const sentimentExperiment = {
   status: "available",
 } as const;
 
+export const similarityExperiment = {
+  id: "semantic-similarity",
+  name: "Semantic similarity",
+  shortName: "Similarity Lab",
+  description: "Compares the meaning of two English texts.",
+  language: "English",
+  task: "feature-extraction",
+  runtime: "browser",
+  modelId: "Xenova/all-MiniLM-L6-v2",
+  status: "available",
+} as const;
+
 /**
  * Central registry for experiments exposed by AXIOM AI LAB.
- * Add new experiment definitions here as their runtimes become available.
+ * Each entry describes a browser-side experiment and its model.
  */
-export const experiments = [sentimentExperiment] as const;
+export const experiments = [sentimentExperiment, similarityExperiment] as const;
