@@ -1,25 +1,25 @@
 import Link from "next/link";
-import { ArrowUpRight, BrainCircuit, Cpu, GitCompareArrows, LockKeyhole, Sparkles, WandSparkles } from "lucide-react";
+import {
+  ArrowUpRight,
+  BrainCircuit,
+  Cpu,
+  GitCompareArrows,
+  LockKeyhole,
+  Sparkles,
+  WandSparkles,
+} from "lucide-react";
 import { experiments } from "@/lib/ai/experiments";
 
-const experimentCards = [
-  {
-    ...experiments[0],
-    href: "/sentiment",
+const experimentPresentation = {
+  "sentiment-analysis": {
     icon: WandSparkles,
-    number: "01",
-    category: "TEXT CLASSIFICATION",
     accent: "from-blue-500/20 to-cyan-500/5",
   },
-  {
-    ...experiments[1],
-    href: "/similarity",
+  "semantic-similarity": {
     icon: GitCompareArrows,
-    number: "02",
-    category: "TEXT EMBEDDINGS",
     accent: "from-violet-500/20 to-blue-500/5",
   },
-];
+} as const;
 
 export default function Dashboard() {
   return (
@@ -30,7 +30,7 @@ export default function Dashboard() {
           <span className="grid h-10 w-10 place-items-center rounded-xl border border-blue-400/20 bg-blue-500/15 text-blue-300"><BrainCircuit size={21} /></span>
           <span className="text-sm sm:text-base">AXIOM<span className="text-blue-400">/</span>AI LAB</span>
         </Link>
-        <a href="https://github.com/farisxboujeddain-cmyk/axiom-ai-lab" target="_blank" rel="noreferrer" className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-400 transition hover:border-blue-400/30 hover:text-white">GitHub <ArrowUpRight className="ml-1 inline" size={13} /></a>
+        <a href="https://github.com/farisxboujddain-cmyk/axiom-ai-lab" target="_blank" rel="noreferrer" className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-400 transition hover:border-blue-400/30 hover:text-white">GitHub <ArrowUpRight className="ml-1 inline" size={13} /></a>
       </header>
 
       <section className="relative mx-auto max-w-7xl px-5 pb-16 pt-14 sm:px-8 sm:pt-20">
@@ -42,15 +42,16 @@ export default function Dashboard() {
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-4">
           <div><h2 className="text-lg font-semibold text-white">Available experiments</h2><p className="mt-1 text-xs text-slate-500">Select an experiment to open its workspace.</p></div>
-          <span className="rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-3 py-1.5 text-xs text-emerald-300">{experimentCards.length} experiments available</span>
+          <span className="rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-3 py-1.5 text-xs text-emerald-300">{experiments.length} experiments available</span>
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {experimentCards.map((experiment) => {
-            const Icon = experiment.icon;
+          {experiments.map((experiment) => {
+            const presentation = experimentPresentation[experiment.id];
+            const Icon = presentation.icon;
             return (
               <Link key={experiment.id} href={experiment.href} className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b192a] p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-400/35 hover:bg-[#0d1d32] sm:p-7">
-                <div aria-hidden className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${experiment.accent} opacity-70`} />
+                <div aria-hidden className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${presentation.accent} opacity-70`} />
                 <div className="relative">
                   <div className="flex items-start justify-between gap-4">
                     <span className="grid h-12 w-12 place-items-center rounded-xl border border-blue-300/20 bg-blue-400/10 text-blue-200"><Icon size={22} /></span>
