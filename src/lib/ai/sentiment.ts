@@ -1,4 +1,5 @@
 import { pipeline } from "@huggingface/transformers";
+import { sentimentExperiment } from "@/lib/ai/experiments";
 
 export type Classification = {
   label: string;
@@ -7,14 +8,12 @@ export type Classification = {
 
 type SentimentPipeline = (text: string) => Promise<Classification[]>;
 
-const MODEL_ID = "Xenova/distilbert-base-uncased-finetuned-sst-2-english";
-
 let pipelinePromise: Promise<SentimentPipeline> | null = null;
 
 async function getSentimentPipeline(): Promise<SentimentPipeline> {
   pipelinePromise ??= pipeline(
-    "sentiment-analysis",
-    MODEL_ID,
+    sentimentExperiment.task,
+    sentimentExperiment.modelId,
   ) as unknown as Promise<SentimentPipeline>;
 
   try {
