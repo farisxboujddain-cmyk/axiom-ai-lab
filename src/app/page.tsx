@@ -1,2 +1,5 @@
-import Lab from "@/components/lab";
-export default function Home() { return <Lab />; }
+import Dashboard from "@/components/dashboard";
+
+export default function Home() {
+  return <Dashboard />;
+}
