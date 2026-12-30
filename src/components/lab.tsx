@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   Alert,
   Button,
@@ -55,10 +56,10 @@ export default function Lab() {
   return (
     <main className="min-h-screen">
       <header className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-6">
-        <a href="/" className="flex items-center gap-3 font-semibold tracking-tight">
+        <Link href="/" className="flex items-center gap-3 font-semibold tracking-tight">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-600"><BrainCircuit size={22} /></span>
           <span>AXIOM<span className="text-blue-400">/</span>AI LAB</span>
-        </a>
+        </Link>
         <a className="flex items-center gap-2 text-sm text-slate-400 transition hover:text-white" href="https://github.com/huggingface/transformers.js" target="_blank" rel="noreferrer">
           <Github size={17} /> Transformers.js <span aria-hidden>↗</span>
         </a>
