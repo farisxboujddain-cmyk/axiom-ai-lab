@@ -159,6 +159,13 @@ export default function Lab() {
             model running on your device.
           </p>
 
+          <Link
+            href="/similarity"
+            className="mt-5 inline-flex items-center gap-2 rounded-lg border border-blue-400/25 bg-blue-500/10 px-4 py-2.5 text-sm font-medium text-blue-200 transition hover:border-blue-300/50 hover:bg-blue-500/15"
+          >
+            Explore Semantic Similarity <ArrowUpRight size={15} />
+          </Link>
+
           <div className="mt-9 grid max-w-xl gap-3 sm:grid-cols-2">
             <Capability
               icon={<LockKeyhole size={17} />}
