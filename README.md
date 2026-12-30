@@ -1,20 +1,22 @@
 # AXIOM AI LAB
 
-An independent Next.js prototype combining a SaaS-style interface with browser-based AI experiments using Hugging Face Transformers.js.
+An independent AXIOMTECH experiment for exploring practical AI models in the browser. The current MVP combines a polished workspace interface with an English sentiment-analysis model powered by Hugging Face Transformers.js.
 
 ## Stack
 
-- Next.js 15 + React 19 + TypeScript
+- Next.js 15, React 19 and TypeScript
 - Tailwind CSS v4
-- Material UI (MUI) with Emotion for accessible interface components and theming
-- Transformers.js for in-browser inference
+- Material UI (MUI) with Emotion
+- Hugging Face Transformers.js for browser inference
+- GitHub Actions for type, lint and production-build checks
 
-## Current scope
+## Current features
 
-- Browser-side English sentiment analysis
-- Model assets are fetched from Hugging Face on first use and cached by the browser/runtime where supported
-- MUI components are integrated through the official Next.js App Router cache provider with CSS layers enabled for Tailwind compatibility
-- No API key, account system, payment provider, or backend is required for the demo
+- English sentiment analysis using `Xenova/distilbert-base-uncased-finetuned-sst-2-english`
+- In-browser inference; submitted text is processed by the browser runtime, not an AXIOMTECH application backend
+- Example inputs, reset action, loading/error feedback and confidence-score display
+- Responsive interface for desktop and mobile
+- No account, API key, payment provider or application backend required
 
 ## Run locally
 
@@ -25,12 +27,22 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Build check
+## Quality checks
 
 ```bash
+npm run typecheck
+npm run lint
 npm run build
 ```
 
-## Important
+The same checks run in GitHub Actions on pushes and pull requests to `main`.
 
-This is an experimental MVP, not a production SaaS. It does not yet include authentication, billing, persistent user data, team workspaces, rate limiting, or production monitoring. Add those only after reviewing the architecture and selecting acceptable services.
+## Model and privacy notes
+
+The model files are downloaded from Hugging Face when the model is first used. This requires an internet connection. After loading, inference runs in the browser session. Browser caching behavior depends on the runtime and browser.
+
+This demo is not a general-purpose private AI service: the model is an English sentiment classifier, and its scores are estimates rather than guarantees about human interpretation.
+
+## Project status
+
+This is an experimental MVP, not a production SaaS. It does not yet include authentication, billing, persistent user data, team workspaces, a model-management service, rate limiting or production monitoring. These should be designed and reviewed separately before implementation. No paid infrastructure is required by the current prototype.
