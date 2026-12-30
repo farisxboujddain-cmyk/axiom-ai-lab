@@ -25,12 +25,9 @@ import {
   WandSparkles,
   Zap,
 } from "lucide-react";
-import { pipeline } from "@huggingface/transformers";
+import { analyzeSentiment, type Classification } from "@/lib/ai/sentiment";
 
-type Classification = { label: string; score: number };
-type Classifier = (text: string) => Promise<Classification[]>;
 type HistoryEntry = { id: number; text: string; result: Classification[] };
-let classifierPromise: Promise<Classifier> | null = null;
 
 const initialText =
   "AXIOM AI LAB brings private, browser-based AI experiments into one workspace.";
@@ -70,13 +67,7 @@ export default function Lab() {
     setStatus("Loading the sentiment model… the first run may take a little while.");
 
     try {
-      classifierPromise ??= pipeline(
-        "sentiment-analysis",
-        "Xenova/distilbert-base-uncased-finetuned-sst-2-english",
-      ) as unknown as Promise<Classifier>;
-
-      const classifier = await classifierPromise;
-      const output = await classifier(text);
+      const output = await analyzeSentiment(text);
       if (!Array.isArray(output) || output.length === 0) {
         throw new Error("The model returned no result. Please try another sentence.");
       }
@@ -87,7 +78,6 @@ export default function Lab() {
       ].slice(0, 5));
       setStatus("Analysis completed in this browser session.");
     } catch (error) {
-      classifierPromise = null;
       setHasError(true);
       setStatus(
         error instanceof Error
